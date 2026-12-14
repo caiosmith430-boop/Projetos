@@ -1,0 +1,82 @@
+CREATE DATABASE IF NOT EXISTS `comercio`
+  DEFAULT CHARACTER SET utf8mb4
+  DEFAULT COLLATE utf8mb4_unicode_ci;
+
+USE `comercio`;
+
+CREATE TABLE IF NOT EXISTS `clientes` (
+  `id_cliente` INT AUTO_INCREMENT PRIMARY KEY,
+  `nome` VARCHAR(120) NOT NULL,
+  `telefone` VARCHAR(30),
+  `cpf_cnpj` VARCHAR(30),
+  `ativo` BOOLEAN NOT NULL DEFAULT TRUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `produtos` (
+  `id_produto` INT AUTO_INCREMENT PRIMARY KEY,
+  `codigo_barras` VARCHAR(60),
+  `nome` VARCHAR(120) NOT NULL,
+  `preco_venda` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `quantidade_estoque` INT NOT NULL DEFAULT 0,
+  `estoque_minimo` INT NOT NULL DEFAULT 5,
+  `ativo` BOOLEAN NOT NULL DEFAULT TRUE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `vendas` (
+  `id_venda` INT AUTO_INCREMENT PRIMARY KEY,
+  `id_cliente` INT,
+  `data_venda` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  `valor_total` DECIMAL(10,2) NOT NULL DEFAULT 0.00,
+  `status_pagamento` VARCHAR(20) NOT NULL DEFAULT 'ABERTO',
+  CONSTRAINT `fk_vendas_cliente`
+    FOREIGN KEY (`id_cliente`) REFERENCES `clientes`(`id_cliente`)
+    ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `itens_venda` (
+  `id_item` INT AUTO_INCREMENT PRIMARY KEY,
+  `id_venda` INT NOT NULL,
+  `id_produto` INT NOT NULL,
+  `quantidade` INT NOT NULL,
+  `preco_unitario` DECIMAL(10,2) NOT NULL,
+  `subtotal` DECIMAL(10,2) NOT NULL,
+  CONSTRAINT `fk_itens_venda_venda`
+    FOREIGN KEY (`id_venda`) REFERENCES `vendas`(`id_venda`)
+    ON DELETE CASCADE,
+  CONSTRAINT `fk_itens_venda_produto`
+    FOREIGN KEY (`id_produto`) REFERENCES `produtos`(`id_produto`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE IF NOT EXISTS `pagamentos` (
+  `id_pagamento` INT AUTO_INCREMENT PRIMARY KEY,
+  `id_venda` INT NOT NULL,
+  `valor_pago` DECIMAL(10,2) NOT NULL,
+  `data_pagamento` DATETIME DEFAULT CURRENT_TIMESTAMP,
+  `forma_pagamento` VARCHAR(50),
+  CONSTRAINT `fk_pagamentos_venda`
+    FOREIGN KEY (`id_venda`) REFERENCES `vendas`(`id_venda`)
+    ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE OR REPLACE VIEW `vw_produtos_reposicao` AS
+SELECT
+  `id_produto`,
+  `nome`,
+  `quantidade_estoque`,
+  `estoque_minimo`
+FROM `produtos`
+WHERE `ativo` = TRUE AND `quantidade_estoque` <= `estoque_minimo`;
+
+CREATE OR REPLACE VIEW `vw_debitos_clientes` AS
+SELECT
+  v.`id_venda`,
+  COALESCE(c.`nome`, 'Consumidor Final') AS `cliente`,
+  v.`valor_total`,
+  COALESCE(SUM(p.`valor_pago`), 0.00) AS `total_pago`,
+  GREATEST(v.`valor_total` - COALESCE(SUM(p.`valor_pago`), 0.00), 0.00) AS `saldo_devedor`,
+  v.`status_pagamento`
+FROM `vendas` v
+LEFT JOIN `clientes` c ON c.`id_cliente` = v.`id_cliente`
+LEFT JOIN `pagamentos` p ON p.`id_venda` = v.`id_venda`
+GROUP BY v.`id_venda`, c.`id_cliente`, c.`nome`, v.`valor_total`, v.`status_pagamento`
+HAVING `saldo_devedor` > 0;

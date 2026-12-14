@@ -1,0 +1,83 @@
+====================================================================
+              NEXUS COMÉRCIO - GUIA RÁPIDO DO USUÁRIO
+====================================================================
+
+Bem-vindo ao NEXUS COMÉRCIO! Este guia mostra como abrir o sistema
+e usar as principais funções do dia a dia de forma simples.
+
+
+--------------------------------------------------------------------
+1. COMO ABRIR O PROGRAMA
+--------------------------------------------------------------------
+* Sempre abra o sistema clicando duas vezes no arquivo:
+  "iniciar.bat"
+* Dica: Evite abrir o programa clicando direto no executável, pois
+  o "iniciar.bat" prepara o banco de dados automaticamente antes de
+  abrir a tela do sistema.
+* Ao clicar em "iniciar.bat", uma janela preta pode aparecer por
+  alguns segundos enquanto o sistema é preparado. Aguarde até a
+  tela do NEXUS COMÉRCIO abrir.
+
+
+--------------------------------------------------------------------
+2. CONHECENDO A TELA DO SISTEMA
+--------------------------------------------------------------------
+Na parte superior você verá três abas principais:
+* Produtos e Reposição: cadastro de itens, preços, estoque e
+  alerta do que precisa comprar.
+* Clientes e Débitos: cadastro de clientes e acompanhamento de
+  valores em aberto/parcelas.
+* Vendas e Pagamentos: registro de vendas e baixa de pagamentos.
+
+Na parte inferior, você acompanha a última ação realizada e pode
+clicar em "Ver histórico" para consultar movimentações.
+
+
+--------------------------------------------------------------------
+3. PRODUTOS E REPOSIÇÃO
+--------------------------------------------------------------------
+Para cadastrar um novo produto:
+1. Preencha o "Nome" do produto.
+2. Se quiser, informe o "Cód. Barras".
+3. Digite o "Preço (R$)" e a quantidade em "Estoque".
+4. Clique em "Salvar Produto" (ou use "Limpar" para apagar os campos).
+
+Para editar ou excluir:
+1. Clique em um produto na lista.
+2. Clique em "Carregar p/ Editar" para alterar os dados e salvar
+   novamente, ou em "Excluir Produto" para remover.
+
+Atenção à Reposição:
+* Fique de olho na coluna/área de "Reposição" para identificar os
+  produtos com estoque baixo e saber o que precisa repor.
+
+
+--------------------------------------------------------------------
+4. CLIENTES E DÉBITOS
+--------------------------------------------------------------------
+* Cadastre os dados dos clientes (como nome, telefone e documento)
+  para facilitar vendas a prazo ou fiado.
+* Use esta aba para consultar quem possui saldo devedor ou vendas
+  ainda em aberto.
+
+
+--------------------------------------------------------------------
+5. VENDAS E PAGAMENTOS
+--------------------------------------------------------------------
+* Registre as vendas escolhendo os produtos, quantidades e, quando
+  houver, o cliente.
+* Lance os pagamentos recebidos para atualizar o saldo da venda e
+  manter o controle financeiro em dia.
+
+
+--------------------------------------------------------------------
+6. DÚVIDAS FREQUENTES E CUIDADOS
+--------------------------------------------------------------------
+* Não feche a pasta do programa nem apague arquivos como
+  "schema.sql", "NEXUS_COMÉRCIO.exe" ou a pasta do banco.
+* Se aparecer mensagem de erro de conexão ao abrir, feche o
+  programa, aguarde alguns segundos e tente abrir novamente pelo
+  "iniciar.bat".
+* Em caso de dúvida ou travamento, anote o que aparece na tela e
+  fale com o responsável técnico pelo sistema.
+====================================================================
